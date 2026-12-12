@@ -35,10 +35,7 @@ public static class DoubleExtension
         if (a == b)
             return true;
 
-        if (double.IsNaN(a) || double.IsNaN(b))
-            return false;
-
-        if (double.IsInfinity(a) || double.IsInfinity(b))
+        if (!double.IsFinite(a) || !double.IsFinite(b))
             return false;
 
         return Math.Abs(a - b) <= epsilon;
