@@ -25,4 +25,13 @@ public class DoubleExtensionTests
         await Assert.That(double.PositiveInfinity.NearlyEqual(double.NegativeInfinity, double.PositiveInfinity)).IsFalse();
         await Assert.That(double.PositiveInfinity.NearlyEqual(1, double.PositiveInfinity)).IsFalse();
     }
+
+    [Test]
+    public void Extreme_differences_and_invalid_tolerances_match_exact_equality_rules()
+    {
+        if (!double.MaxValue.NearlyEqual(double.MinValue, double.PositiveInfinity) ||
+            double.NaN.NearlyEqual(double.NaN, double.PositiveInfinity) ||
+            !1d.NearlyEqual(1d, double.NaN) || 1d.NearlyEqual(2d, -1d))
+            throw new System.InvalidOperationException();
+    }
 }

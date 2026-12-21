@@ -32,12 +32,10 @@ public static class DoubleExtension
     [Pure]
     public static bool NearlyEqual(this double a, double b, double epsilon)
     {
-        if (a == b)
-            return true;
+        if (Math.Abs(a - b) <= epsilon)
+            return !double.IsPositiveInfinity(epsilon) || (double.IsFinite(a) && double.IsFinite(b));
 
-        if (!double.IsFinite(a) || !double.IsFinite(b))
-            return false;
-
-        return Math.Abs(a - b) <= epsilon;
+        // Covers equal infinities and exact matches with an invalid tolerance.
+        return a == b;
     }
 }
